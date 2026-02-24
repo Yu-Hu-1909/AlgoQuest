@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Java Code Compiler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="compiler-styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <svg
+            class="logo-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M16 18L22 12L16 6M8 6L2 12L8 18" />
+          </svg>
+          <h1 class="logo-text">Java Compiler</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-icon" id="clearBtn" title="Clear Code">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+      <!-- Left Panel - Problem Statement -->
+      <aside class="problem-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Problem Statement</h2>
+        </div>
+        <div class="panel-content">
+          <div class="problem-placeholder">
+            <svg
+              class="placeholder-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
+            <p class="placeholder-text">Problem statement will appear here</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Panel - Code Editor -->
+      <main class="editor-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Code Editor</h2>
+          <div class="editor-info">
+            <span class="language-badge">Java</span>
+          </div>
+        </div>
+        <div class="editor-container">
+          <div class="line-numbers" id="lineNumbers"></div>
+          <textarea
+            class="code-editor"
+            id="codeEditor"
+            spellcheck="false"
+            placeholder='// Write your Java code here&#10;public class Main {&#10;    public static void main(String[] args) {&#10;        System.out.println("Hello, World!");&#10;    }&#10;}'
+          ></textarea>
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="control-panel">
+          <button class="btn btn-primary" id="runBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            Run Test Cases
+          </button>
+          <button class="btn btn-success" id="submitBtn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Submit
+          </button>
+        </div>
+
+        <!-- Results Display -->
+        <div
+          class="results-container"
+          id="resultsContainer"
+          style="display: none"
+        >
+          <div class="results-header">
+            <h3 class="results-title">Execution Results</h3>
+            <button class="btn btn-icon btn-small" id="closeResultsBtn">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="results-summary" id="resultsSummary"></div>
+          <div class="results-list" id="resultsList"></div>
+        </div>
+      </main>
+
+      <!-- Right Panel - Test Cases -->
+      <aside class="testcase-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Test Cases</h2>
+          <button
+            class="btn btn-icon btn-small"
+            id="addTestCaseBtn"
+            title="Add Test Case"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+          </button>
+        </div>
+        <div class="panel-content">
+          <div class="testcase-list" id="testCaseList">
+            <!-- Test cases will be dynamically added here -->
+          </div>
+          <div class="testcase-placeholder" id="testCasePlaceholder">
+            <svg
+              class="placeholder-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+              />
+            </svg>
+            <p class="placeholder-text">No test cases yet</p>
+            <button class="btn btn-secondary" id="addFirstTestCaseBtn">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+              Add Test Case
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Modal for Adding/Editing Test Cases -->
+    <div class="modal" id="testCaseModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modalTitle">Add Test Case</h3>
+          <button class="btn btn-icon btn-small" id="closeModalBtn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <input
+              type="text"
+              class="form-input"
+              id="testCaseDescription"
+              placeholder="Test case description"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Input</label>
+            <textarea
+              class="form-textarea"
+              id="testCaseInput"
+              rows="4"
+              placeholder="Enter input data"
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Expected Output</label>
+            <textarea
+              class="form-textarea"
+              id="testCaseOutput"
+              rows="4"
+              placeholder="Enter expected output"
+            ></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+          <button class="btn btn-primary" id="saveTestCaseBtn">
+            Save Test Case
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner"></div>
+      <p class="loading-text">Compiling and executing code...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="compiler-app.js"></script>
+  </body>
+</html>
